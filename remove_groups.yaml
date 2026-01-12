@@ -1,0 +1,13 @@
+---
+- name: Removing stuff
+  hosts: linux_devices
+  gather_facts: no
+  tasks:
+    - name: removing groups
+      ansible.builtin.group:
+        name: "{{ item.name }}"
+        state: "absent"
+      loop:
+        - name: "admin"
+        - name: "eng"
+        - name: "hr"
